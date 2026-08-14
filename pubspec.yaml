@@ -1,0 +1,49 @@
+name: secure_chat_app
+description: A secure, end-to-end encrypted messaging app with screenshot protection.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Backend / signaling (metadata only, never plaintext content) ---
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.4
+
+  # --- End-to-end encryption (Signal Protocol) ---
+  # libsignal_protocol_dart implements the Double Ratchet / X3DH used by Signal & WhatsApp
+  libsignal_protocol_dart: ^0.4.0
+  cryptography: ^2.7.0
+  pointycastle: ^3.9.1
+
+  # --- Voice / video calls (peer-to-peer, DTLS-SRTP encrypted) ---
+  flutter_webrtc: ^0.11.7
+
+  # --- Screenshot / screen-recording prevention ---
+  screen_protector: ^1.4.2   # cross-platform wrapper around FLAG_SECURE (Android) & capture detection (iOS)
+
+  # --- Secure local storage ---
+  flutter_secure_storage: ^9.2.2   # Keychain / Keystore for key material
+  sqflite_sqlcipher: ^3.1.0        # encrypted local message database
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # --- State management & utils ---
+  provider: ^6.1.2
+  uuid: ^4.5.1
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
